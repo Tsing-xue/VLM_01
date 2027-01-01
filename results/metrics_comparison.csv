@@ -1,0 +1,3 @@
+﻿Method,Acc@0.5,mIoU,Precision@0.5,Recall@0.5,F1@0.5,Count_MAE,Pred_Count,TP,GT_Count
+Baseline (Zero-shot),0.3042,0.2687,0.3018,0.1244,0.1762,6.5833,169,51,410
+Ours (LoRA),0.5703,0.5218,0.2803,0.1634,0.2065,3.9028,239,67,410

@@ -1,0 +1,42 @@
+### 模型配置（RTX 4090 24GB V2 高清均衡版）
+model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
+image_max_pixels: 1048576        # 1024x1024 经 smart_resize 后为 1008x1008，几乎 1:1 对齐标注像素坐标
+trust_remote_code: true
+
+### 微调方法
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 32
+lora_alpha: 64
+lora_target: all
+freeze_vision_tower: true
+freeze_multi_modal_projector: false
+
+### QLoRA 4-bit
+quantization_bit: 4
+quantization_method: bnb
+
+### 数据集配置
+dataset_dir: data/dataset_json
+media_dir: .
+dataset: uav_campus_train_v2
+template: qwen2_vl
+cutoff_len: 4096
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### 训练超参数与断点保护
+output_dir: outputs/models/qwen2_5_vl_4090_lora_v2
+logging_steps: 5
+save_steps: 50
+plot_loss: true
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-4
+num_train_epochs: 8.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.08
+bf16: true
+gradient_checkpointing: true
+upcast_layernorm: true

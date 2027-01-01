@@ -1,0 +1,27 @@
+# Raw aerial imagery & generated tiles (large binary files)
+data/raw_dom/*.tif
+data/raw_dom/*.tiff
+data/raw_dom/*.las
+data/tiles/*.jpg
+data/tiles/*.png
+
+# Model weights & checkpoints
+outputs/models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Logs & temporary artifacts
+*.log
+/tmp/
+*.tmp
+
+# Python & IDE
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store

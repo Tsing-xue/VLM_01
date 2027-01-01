@@ -1,0 +1,5 @@
+﻿Method,Class,Precision@0.5,Recall@0.5,F1@0.5,TP,Pred_Count,GT_Count,Count_MAE
+Baseline (Zero-shot),汽车,0.4819,0.4878,0.4848,40,83,82,2.1944
+Baseline (Zero-shot),电动车,0.1279,0.0335,0.0531,11,86,328,8.1111
+Ours (LoRA),汽车,1.0,0.3171,0.4815,26,26,82,1.5556
+Ours (LoRA),电动车,0.1925,0.125,0.1516,41,213,328,3.9722
